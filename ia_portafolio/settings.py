@@ -21,12 +21,26 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 # See https://docs.djangoproject.com/en/6.1/howto/deployment/checklist/
 
 # SECURITY WARNING: keep the secret key used in production secret!
-SECRET_KEY = 'django-insecure-%b12vpkpnj(#b@+ai3_vu*hu8gvth1sexvfp8pys%m!e22&yxp'
+SECRET_KEY = os.environ.get(
+    'SECRET_KEY',
+    'django-insecure-%b12vpkpnj(#b@+ai3_vu*hu8gvth1sexvfp8pys%m!e22&yxp',
+)
 
 # SECURITY WARNING: don't run with debug turned on in production!
-DEBUG = True
+# En Render la variable 'RENDER' existe, así que DEBUG queda en False en producción.
+DEBUG = 'RENDER' not in os.environ
 
-ALLOWED_HOSTS = []
+# Hosts permitidos. En Render se añade automáticamente el dominio del servicio.
+ALLOWED_HOSTS = ['localhost', '127.0.0.1', '.onrender.com']
+
+RENDER_EXTERNAL_HOSTNAME = os.environ.get('RENDER_EXTERNAL_HOSTNAME')
+if RENDER_EXTERNAL_HOSTNAME and RENDER_EXTERNAL_HOSTNAME not in ALLOWED_HOSTS:
+    ALLOWED_HOSTS.append(RENDER_EXTERNAL_HOSTNAME)
+
+# Orígenes de confianza para CSRF (necesario en HTTPS con DEBUG=False).
+CSRF_TRUSTED_ORIGINS = []
+if RENDER_EXTERNAL_HOSTNAME:
+    CSRF_TRUSTED_ORIGINS.append(f'https://{RENDER_EXTERNAL_HOSTNAME}')
 
 
 # Application definition
@@ -43,6 +57,7 @@ INSTALLED_APPS = [
 
 MIDDLEWARE = [
     'django.middleware.security.SecurityMiddleware',
+    'whitenoise.middleware.WhiteNoiseMiddleware',
     'django.contrib.sessions.middleware.SessionMiddleware',
     'django.middleware.common.CommonMiddleware',
     'django.middleware.csrf.CsrfViewMiddleware',
@@ -116,16 +131,23 @@ USE_TZ = True
 # Static files (CSS, JavaScript, Images)
 # https://docs.djangoproject.com/en/6.1/howto/static-files/
 
-STATIC_URL = 'static/'
-STATICFILES_DIRS = [BASE_DIR / 'static']
+STATIC_URL = '/static/'
+STATICFILES_DIRS = [BASE_DIR / 'ia_portafolio' / 'static']
 STATIC_ROOT = BASE_DIR / 'staticfiles'
+
+# WhiteNoise sirve los archivos estáticos en producción (Render).
+STORAGES = {
+    'default': {
+        'BACKEND': 'django.core.files.storage.FileSystemStorage',
+    },
+    'staticfiles': {
+        'BACKEND': 'whitenoise.storage.CompressedStaticFilesStorage',
+    },
+}
 
 # Directorio para archivos subidos (medios)
 MEDIA_URL = '/media/'
 MEDIA_ROOT = BASE_DIR / 'media'
-
-# Directorio statics - ajusta la ruta ya que BASE_DIR es el padre del proyecto
-STATICFILES_DIRS = [BASE_DIR / 'ia_portafolio' / 'static']
 
 # Configuración de Pillow para procesamiento de imágenes
 try:
@@ -161,23 +183,13 @@ _gmail_password = os.environ.get('GMAIL_APP_PASSWORD', '')
 
 if _gmail_user and _gmail_password:
     # Envío real de correos por SMTP de Gmail
-    MAILERS = {
-        'default': {
-            'BACKEND': 'django.core.mail.backends.smtp.EmailBackend',
-            'OPTIONS': {
-                'host': 'smtp.gmail.com',
-                'port': 587,
-                'username': _gmail_user,
-                'password': _gmail_password,
-                'use_tls': True,
-            },
-        },
-    }
+    EMAIL_BACKEND = 'django.core.mail.backends.smtp.EmailBackend'
+    EMAIL_HOST = 'smtp.gmail.com'
+    EMAIL_PORT = 587
+    EMAIL_USE_TLS = True
+    EMAIL_HOST_USER = _gmail_user
+    EMAIL_HOST_PASSWORD = _gmail_password
     DEFAULT_FROM_EMAIL = _gmail_user
 else:
     # Sin credenciales: los correos solo se imprimen en la consola del servidor
-    MAILERS = {
-        'default': {
-            'BACKEND': 'django.core.mail.backends.console.EmailBackend',
-        },
-    }
+    EMAIL_BACKEND = 'django.core.mail.backends.console.EmailBackend'

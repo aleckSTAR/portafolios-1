@@ -1,0 +1,21 @@
+services:
+  - type: web
+    name: portafolios-1
+    runtime: python
+    plan: free
+    buildCommand: './build.sh'
+    startCommand: 'python -m gunicorn ia_portafolio.wsgi:application --bind 0.0.0.0:$PORT'
+    envVars:
+      - key: PYTHON_VERSION
+        value: '3.14.3'
+      - key: SECRET_KEY
+        generateValue: true
+      - key: WEB_CONCURRENCY
+        value: '4'
+      # Correo del formulario de contacto (se configuran en el panel de Render).
+      - key: CONTACT_EMAIL
+        sync: false
+      - key: GMAIL_USER
+        sync: false
+      - key: GMAIL_APP_PASSWORD
+        sync: false
