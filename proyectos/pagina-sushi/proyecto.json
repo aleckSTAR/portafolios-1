@@ -1,0 +1,73 @@
+{
+  "titulo": "UMI Sushi Nikkei",
+  "carpeta": "pagina-sushi",
+  "descripcion": "Aplicación web full-stack para restaurante de cocina fusión peruano-japonesa. Incluye landing page editorial, carta digital interactiva, carrito de compras, checkout con retiro o despacho, seguimiento en vivo por folio, panel de recepción para cocina y administración completa en Django.",
+  "tecnologias": "Python, Django, HTML5, CSS3, JavaScript, SQLite",
+  "fecha": "2026-12-06",
+  "enlace_github": "",
+  "enlace_demo": "",
+  "orden": 1,
+  "portada": "Captura de pantalla 2026-12-06 011325.jpg",
+  "capturas": [
+    {
+      "archivo": "Captura de pantalla 2026-12-06 011325.jpg",
+      "titulo": "1. Inicio y Hero Principal",
+      "descripcion": "Diseño de portada principal con barra de navegación fija, identidad visual de marca, fotografía destacada y llamado a la acción directo hacia la carta."
+    },
+    {
+      "archivo": "Captura de pantalla 2026-12-06 011503.jpg",
+      "titulo": "2. Carta Digital Interactiva",
+      "descripcion": "Catálogo de platos organizado por categorías (como Rolls Nikkei), con etiquetas de favoritos, precios, descripción de cada plato y selector de cantidad para agregar al carrito."
+    },
+    {
+      "archivo": "Captura de pantalla 2026-12-06 011523.jpg",
+      "titulo": "3. Sección Nosotros",
+      "descripcion": "Presentación del concepto gastronómico peruano-japonés, horario de atención, dirección del local y enlace directo a la sección de ubicación."
+    },
+    {
+      "archivo": "Captura de pantalla 2026-12-06 011639.jpg",
+      "titulo": "4. Galería de Platos",
+      "descripcion": "Mosaico visual asimétrico para destacar preparaciones clave del menú como Maki Apanado Panko, Wok de la Casa y Yakisoba Nikkei Camarón."
+    },
+    {
+      "archivo": "Captura de pantalla 2026-12-06 012901.jpg",
+      "titulo": "5. Ubicación y Horarios",
+      "descripcion": "Bloque informativo con dirección física, acceso rápido a mapa ('Cómo llegar') y tabla estructurada de horarios de atención por día."
+    },
+    {
+      "archivo": "Captura de pantalla 2026-12-06 013148.jpg",
+      "titulo": "6. Sección de Contacto",
+      "descripcion": "Área de contacto directo con enlace a redes sociales (Instagram) y dirección del restaurante manteniendo la estética minimalista del sitio."
+    },
+    {
+      "archivo": "Captura de pantalla 2026-12-06 013325.jpg",
+      "titulo": "7. Carrito de Compras",
+      "descripcion": "Vista dinámica del pedido donde el cliente puede ajustar cantidades, eliminar productos, revisar subtotales por plato y ver el total calculado antes del checkout."
+    },
+    {
+      "archivo": "Captura de pantalla 2026-12-06 013650.jpg",
+      "titulo": "8. Confirmación y Checkout",
+      "descripcion": "Formulario de cierre de compra con datos del cliente, selección de modalidad (retiro en local o despacho), método de pago, observaciones y resumen del pedido."
+    },
+    {
+      "archivo": "Captura de pantalla 2026-12-06 015520.jpg",
+      "titulo": "9. Seguimiento del Pedido",
+      "descripcion": "Comprobante con código de folio único (ej. UMI-000004), estado actual en tiempo real y actualización automática para que el cliente consulte el avance."
+    },
+    {
+      "archivo": "Captura de pantalla 2026-12-06 015725.jpg",
+      "titulo": "10. Panel de Cocina (Recepción)",
+      "descripcion": "Vista operativa para el personal con refresco automático cada 5 segundos, alerta sonora, historial y flujo por columnas (Nuevos, En preparación, Listos)."
+    },
+    {
+      "archivo": "Captura de pantalla 2026-12-06 015805.jpg",
+      "titulo": "11. Admin Django — Gestión de Pedidos",
+      "descripcion": "Panel administrativo personalizado en Django para revisar datos del cliente, modalidad, observaciones y cambiar el estado de cada pedido."
+    },
+    {
+      "archivo": "Captura de pantalla 2026-12-06 015853.jpg",
+      "titulo": "12. Admin Django — Ítems del Pedido",
+      "descripcion": "Edición en línea de los platos asociados a un pedido, mostrando nombre del plato, precio unitario, cantidad y subtotal calculado."
+    }
+  ]
+}

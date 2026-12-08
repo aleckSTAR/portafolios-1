@@ -63,10 +63,6 @@ class Skill(models.Model):
         return f"{self.nombre} ({self.nivel})"
 
 
-from django.db import models
-from django.contrib.auth.models import User
-
-
 class ProjectManager(models.Manager):
     """Administrador personalizado para proyectos."""
     
@@ -78,6 +74,7 @@ class ProjectManager(models.Manager):
 class Project(models.Model):
     """Modelo para proyectos del portafolio."""
     titulo = models.CharField("Título del proyecto", max_length=200)
+    carpeta = models.CharField("Nombre de carpeta", max_length=120, blank=True)
     descripcion = models.TextField("Descripción")
     imagen = models.ImageField("Imagen o captura", upload_to="projects/", blank=True, null=True)
     tecnologias = models.CharField("Tecnologías (separadas por comma)", max_length=200)
@@ -100,9 +97,37 @@ class Project(models.Model):
             return [t.strip() for t in self.tecnologias.split(",")]
         return []
 
+    def carpeta_mostrar(self):
+        """Devuelve el nombre de carpeta para mostrar en la interfaz."""
+        if self.carpeta:
+            return self.carpeta
+        return self.titulo.lower().replace(" ", "-")
+
     def __str__(self):
         etiqueta = " [Proyecto de ejemplo - Reemplazar]" if self.is_placeholder else ""
         return f"{self.titulo}{etiqueta}"
+
+
+class ProjectCapture(models.Model):
+    """Captura individual y descripción de una parte específica del proyecto."""
+    proyecto = models.ForeignKey(
+        Project,
+        on_delete=models.CASCADE,
+        related_name="capturas",
+        verbose_name="Proyecto",
+    )
+    titulo = models.CharField("Parte o sección", max_length=150)
+    descripcion = models.TextField("Descripción de lo realizado")
+    imagen = models.ImageField("Captura", upload_to="projects/captures/")
+    orden = models.PositiveIntegerField("Orden", default=0)
+
+    class Meta:
+        verbose_name = "Captura de proyecto"
+        verbose_name_plural = "Capturas de proyecto"
+        ordering = ["orden", "id"]
+
+    def __str__(self):
+        return f"{self.proyecto.titulo} - {self.titulo}"
 
 
 class Education(models.Model):

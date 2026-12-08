@@ -22,14 +22,15 @@ def landing_page(request):
             titulo_especialidad='Desarrollador de Software',
         )
 
-    # Obtener proyectos publicados (usando manager personalizado)
-    try:
-        proyectos = Project.objects.filter(is_placeholder=False)[:6]
-    except:
-        proyectos = Project.objects.all()[:6]
+    # Obtener proyectos publicados con sus capturas en carpeta
+    proyectos = (
+        Project.objects.filter(is_placeholder=False)
+        .prefetch_related('capturas')
+        .order_by('orden', '-fecha')
+    )
 
-    # Obtener categorías y habilidades
-    categorias = SkillCategory.objects.all()
+    # Obtener categorías y habilidades reales
+    categorias = SkillCategory.objects.prefetch_related('skill_set').all()
     habilidades = Skill.objects.all()
 
     # Obtener formación académica
@@ -85,6 +86,7 @@ def landing_page(request):
         'categorias': categorias,
         'habilidades': habilidades,
         'educacion': educacion,
+        'contact_email': profile.correo_electronico or getattr(settings, 'CONTACT_EMAIL', ''),
     }
 
     return render(request, 'automations/landing_page.html', context)

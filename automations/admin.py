@@ -1,5 +1,5 @@
 from django.contrib import admin
-from .models import Profile, SkillCategory, Skill, Project, Education, ContactMessage
+from .models import Profile, SkillCategory, Skill, Project, ProjectCapture, Education, ContactMessage
 
 
 # Registrar Profile con camposets personalizados
@@ -36,16 +36,23 @@ class SkillAdmin(admin.ModelAdmin):
     search_fields = ["nombre", "categoria__nombre"]
 
 
+class ProjectCaptureInline(admin.TabularInline):
+    """Capturas asociadas a un proyecto dentro de su carpeta."""
+    model = ProjectCapture
+    extra = 1
+    fields = ["orden", "titulo", "descripcion", "imagen"]
+
+
 @admin.register(Project)
 class ProjectAdmin(admin.ModelAdmin):
     """Administrador para proyectos del portafolio."""
-    list_display = ["titulo", "tecnologias_mostrar", "fecha", "is_placeholder", "orden"]
+    list_display = ["titulo", "carpeta", "tecnologias_mostrar", "fecha", "is_placeholder", "orden"]
     list_filter = ["is_placeholder", "fecha"]
     list_editable = ["orden"]
-    search_fields = ["titulo", "tecnologias"]
-    readonly_fields = ["fecha"]
+    search_fields = ["titulo", "carpeta", "tecnologias"]
+    inlines = [ProjectCaptureInline]
     fieldsets = (
-        (None, {"fields": ("titulo", "descripcion", "is_placeholder")}),
+        (None, {"fields": ("titulo", "carpeta", "descripcion", "is_placeholder")}),
         ("Contenido", {"fields": ("imagen", "tecnologias", "enlace_github", "enlace_demo")}),
         ("Fechas y orden", {"fields": ("fecha", "orden")}),
     )
