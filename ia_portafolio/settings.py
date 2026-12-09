@@ -181,8 +181,17 @@ CONTACT_EMAIL = os.environ.get('CONTACT_EMAIL', 'menesesmosquera224@gmail.com')
 _gmail_user = os.environ.get('GMAIL_USER', '')
 _gmail_password = os.environ.get('GMAIL_APP_PASSWORD', '')
 
-if _gmail_user and _gmail_password:
-    # Envío real de correos por SMTP de Gmail
+# API de Resend: envío por HTTPS. Necesario en Render plan free, que bloquea
+# el tráfico SMTP saliente (puertos 25, 465 y 587).
+_resend_api_key = os.environ.get('RESEND_API_KEY', '')
+
+if _resend_api_key:
+    # Envío por API HTTP (puerto 443) usando django-anymail
+    EMAIL_BACKEND = 'anymail.backends.resend.EmailBackend'
+    ANYMAIL = {'RESEND_API_KEY': _resend_api_key}
+    DEFAULT_FROM_EMAIL = os.environ.get('DEFAULT_FROM_EMAIL', 'onboarding@resend.dev')
+elif _gmail_user and _gmail_password:
+    # Envío real de correos por SMTP de Gmail (requiere instancia paga en Render)
     EMAIL_BACKEND = 'django.core.mail.backends.smtp.EmailBackend'
     EMAIL_HOST = 'smtp.gmail.com'
     EMAIL_PORT = 587
